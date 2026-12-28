@@ -1,68 +1,78 @@
 # Lecture Atlas · 课堂地图
 
-**从老师的讲解出发，把一门没上过的课学到能独立做题。**
+**把英文录播和课件做成一份可以离线学、对着原文查、遮住答案练的双语讲义。**
 
-Lecture Atlas 是一个面向 Codex 的课程复习技能，调用名为 `$course-review`。它把可用的课堂录播、讲义和练习按问题组织成离线网页。正文用中文串起课堂推理，保留外语原文、逐项翻译和证据位置。
+[English](README.en.md)　·　[下载交互示例](https://github.com/CC0602-nb/lecture-atlas/releases/latest/download/lecture-atlas-demo.html)　·　[安装技能](#安装技能)　·　[使用指南](docs/usage.md)　·　[反馈建议](https://github.com/CC0602-nb/lecture-atlas/issues/new/choose)
 
-[English](README.en.md) · [教学标准](skills/course-review/references/teaching-standard.md) · [示例数据](examples/weighted-mean/notes.json) · [完整工作流程](skills/course-review/references/execution-workflow.md)
+[![加权平均示例。依次查看课堂原图、英中对照与可折叠的自测题](docs/preview.png)](https://github.com/CC0602-nb/lecture-atlas/releases/latest/download/lecture-atlas-demo.html)
 
-## 先读一个小例子
+Lecture Atlas 是一个 Codex 技能，调用名为 `$course-review`。它面向第一次学这门课的人。你可以从老师的例子开始，卡住时找到需要的基础知识，做错题时直接跳回讲义里讲这一步的地方。
 
-甲组的平均用时是 10 秒，乙组是 20 秒。两组的记录合起来，平均用时是 15 秒吗？
+## 用一道题试试
 
-![两组的平均用时和观测次数](examples/weighted-mean/groups.svg)
-
-题目要让**每次测量**占相同的分量。甲组一共用了 2 × 10 = 20 秒，乙组用了 6 × 20 = 120 秒。把 140 秒分到 8 次测量上，得到 17.5 秒。结果更接近乙组，因为乙组贡献了四分之三的记录。
+甲组平均用时 10 秒，乙组平均用时 20 秒。合在一起，平均用时是 15 秒吗？
 
 <details>
-<summary>只改一个条件。乙组也只测两次，两组各自的均值不变，会怎样？</summary>
+<summary>先想想还缺什么信息，再展开推导</summary>
 
-两组都有两次测量，平均用时为 (2 × 10 + 2 × 20) ÷ 4 = 15 秒。现在每组的权重相同，直接平均两个组均值也能得到相同的结果。
+如果要算每次测量的平均用时，就得先问两组各测了几次。甲组测了 2 次，乙组测了 6 次。两组总共用时 2 × 10 + 6 × 20 = 140 秒，平均每次 140 ÷ 8 = **17.5 秒**。乙组提供了四分之三的记录，所以结果更接近 20 秒。
+
+15 秒也有意义。把两组各当成一票，算出来的就是 15 秒。现在只改一个条件，让乙组也测两次。两种算法的结果还会有差别吗？
 
 </details>
 
-示例完全虚构。仓库中的两张示例图和双语讲义可以直接构建，无需学校账号、模型或真实录像。
+[下载单文件示例](https://github.com/CC0602-nb/lecture-atlas/releases/latest/download/lecture-atlas-demo.html)，用浏览器打开即可。点「只看原图」重做推导，再点「隐藏重点」检查普通行是否还在。到练习处用「查看讲义」找依据，最后点「核对答案」。这份虚构示例无需账号、模型或 Python，不包含真实录音。
 
-## 快速试用
+## 一讲课如何变成讲义
 
-克隆仓库，在项目根目录运行下面的命令。示例只需要 Python 3.11 或更新版本。
+| 你可能遇到的困难 | 讲义怎么处理 |
+| --- | --- |
+| 第一次听就卡在老师省略的一步 | 以问题组织章节，在概念第一次出现时补上必要基础，沿着同一个例子走到结论。 |
+| 老师画了图，课件里找不到 | 把投屏、板书、录像时间和本地文件页码放在一起，单独标明课堂独有内容。 |
+| 想核对老师的原话 | 课堂转述、原声和译文互相对应。没有证据的地方标出缺口，辅助分析单独写。 |
+| 需要用英文考试 | 逐项保留课件原文和中文，包括图表、条件和普通行。红色标课堂重点，金色标有往年题依据的内容，紫色下划线提示原词练习。 |
+| 看懂了，换道题又不会 | 题面先展示，答案逐题折叠。在原题、相关知识点和出处之间双向跳转。 |
+| 全科材料太多 | 逐讲核对完再写全科总纲，打开就能看到考试说明、建议顺序和重点对应的讲次。 |
+
+## 安装技能
+
+**已有 Codex**　下载 [course-review.zip](https://github.com/CC0602-nb/lecture-atlas/releases/latest/download/course-review.zip)，将其中的 `course-review` 文件夹放入 `~/.codex/skills/`。如果你设置了 `CODEX_HOME`，使用它下面的 `skills` 目录。确认最终路径为 `skills/course-review/SKILL.md`。已有同名技能时先备份并比较两个版本。
+
+**从源码安装**　需要 Git 和 Python 3.11+。也可以[下载源码 ZIP](https://github.com/CC0602-nb/lecture-atlas/archive/refs/heads/main.zip)，解压后从第三行开始。
 
 ```sh
 git clone https://github.com/CC0602-nb/lecture-atlas.git
 cd lecture-atlas
+python tools/install.py --dry-run
+python tools/install.py
+```
+
+预览命令显示安装位置。安装器只复制技能文件，遇到同名目录会停止。若命令行找不到 `python`，可根据环境改用 `python3` 或 `py -3`。
+
+打开新的 Codex 会话。把下面的课程名和路径换成自己的，就可以试第一讲。
+
+> $course-review 我第一次学统计学。请用“我的课程/第一讲”里的 PDF 和录播，做一份离线双语讲义，放到“我的课程/复习”。先用老师的例子讲清为什么这样算，再放原图和逐项英中对照。保留课堂原题，答案默认收起。告诉我哪些地方缺少依据。
+
+只有 PDF 时，可以补充一句「没有录播，请标明哪些内容只来自讲义」。有往年题时，可以要求「把原题和译文放到相关知识点旁边，并标明来源」。
+
+## 只想自己生成网页
+
+在源码目录里运行下面的命令，用浏览器打开 `out/demo.html`。本例只用 Python 标准库。可以复制[示例笔记](examples/weighted-mean/notes.json)和同目录的两张图，按[字段说明](docs/usage.md)换成自己的内容。
+
+```sh
 python skills/course-review/scripts/build_review.py examples/weighted-mean/notes.json --output out/demo.html
 ```
 
-用浏览器打开 `out/demo.html`。点击「只看原图」翻页，关闭重点标色，试着用自己的话重做推导。再从练习旁的链接回到相应的双语行，最后展开答案。
+## 先了解几个边界
 
-## 在 Codex 中使用
+- **录播处理**　技能指导助手核对材料、讲解和编排。网页构建器读取已核对的结构化笔记。录音转写、OCR 与浏览器验证需要各自的[可选工具](skills/course-review/references/local-environment.md)。请使用有权处理的资料。
+- **考试信息**　老师的明确说明、往年题和自拟练习分别注明。颜色用于提示依据，无法预测今年的考题。
+- **离线和隐私**　内嵌图片、短音频和自测可离线使用。链接到本地 PDF 仍需保留原文件。只把获准使用的材料交给助手。真实课件、录播、凭据和生成的讲义请放在仓库外。
 
-把 [skills/course-review](skills/course-review) 整个目录放入个人技能目录，例如 `~/.codex/skills/course-review`。如已有同名技能，先比较和备份本地配置。启动新的 Codex 会话后，可以直接给出课程任务。
+## 参与改进
 
-> $course-review 我没有学过这门课。请先整理第一堂理论课。录播和 PDF 都在我提供的课程目录里，输出为独立的离线网页。按知识点串起老师的例子，保留逐项双语对照、原声译文和课堂题。告诉我哪些材料还没核实。
+如果一段讲解帮你理解了课堂上跳过的那一步，欢迎给项目点个 Star。碰到「原文漏了一行」或「答案没收起」时，请用虚构材料[报告问题](https://github.com/CC0602-nb/lecture-atlas/issues/new/choose)。
 
-提供课程、讲次、材料路径和输出目录即可开始。平台需要登录时由你在平台上操作。只提供课件也能开始，缺失的课堂证据应明确标注。
+[贡献指南](CONTRIBUTING.md) · [教学标准](skills/course-review/references/teaching-standard.md) · [完整工作流](skills/course-review/references/execution-workflow.md) · [MIT 许可证](LICENSE)
 
-## 讲义怎样组织
-
-| 阅读时遇到的问题 | 讲义里的处理方式 |
-| --- | --- |
-| 没学过，第一步是什么？ | 每讲用一个问题开场，第一次用到旧概念时补上必要前提。 |
-| 老师这一步为什么这样算？ | 沿用课堂条件和中间结果。仍有疑问的地方补一段难点解析，并标明是辅助讲解。 |
-| 怎么核对老师到底说了什么？ | 课堂转述、原声及译文、投屏和原文件页码放在一起。课堂独有内容和版本差异单列。 |
-| 重点之外的内容去哪了？ | 完整原文和译文先写入，标色独立控制。红色提示课堂重点，金色标有往年依据的内容，紫色下划线用于适合该课的原词练习。 |
-| 做题时能先不看答案吗？ | 题面与选项先读，答案逐题展开。题目与对应讲义双向跳转。 |
-| 全科从哪开始？ | 整理完各讲再写总纲。把最新考试说明、学习路线和跨讲练习放在第一入口。 |
-
-## 能力与限制
-
-- 技能指导助手核对材料、讲解和编排。单讲构建器读取**已复核的结构化笔记**，不会从一段视频自动判断考试范围或生成可信原话。
-- 讲义内的图片、短音频和交互可以离线使用。原始课件链接需要保留源文件，课程平台链接可能需要联网登录。
-- 可选的录播提取、转写、OCR 与浏览器检查各有依赖。参见[环境说明](skills/course-review/references/local-environment.md)。配套录播提取器支持本地 MP4 和有权限读取的 HTTP Range MP4，不保证适配每个平台。
-- 只使用有权使用的课程材料。请将任务目录、浏览器配置、带签名地址、原始录音和真实讲义放在仓库以外。分享讲义前检查内嵌媒体、路径和个人信息。示例均为原创演示。
-
-## 开发与验证
-
-运行 `python -m unittest discover -s tests -v` 检查示例、转义、锚点和旧版输入。离线浏览器验证见[使用说明](docs/usage.md)。如要反馈问题，请用虚构输入复现。
-
-[MIT License](LICENSE) 适用于仓库内的代码、文档和示例。课程材料、第三方依赖和模型各自遵循其使用条款。
+在仓库根目录运行 `python -m unittest discover -s tests -v` 即可验证。许可覆盖本仓库代码、文档和原创示例，课程材料、模型和其他依赖各自遵循原有条款。
