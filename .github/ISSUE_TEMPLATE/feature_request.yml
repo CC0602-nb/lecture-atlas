@@ -1,0 +1,31 @@
+name: 建议功能 · Suggest a feature
+description: 说说哪一步还可以更好学、更好用。 Suggest an improvement to the learning or setup experience.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **公开反馈 · Public request**
+
+        可以用中文或英文，欢迎用虚构的小例子。请勿提供真实课件、录音、生成的 HTML、私人信息、凭据或签名链接。
+        Write in Chinese or English. Use fictional examples and keep real slides, recordings, generated HTML, personal information, credentials and signed links private.
+  - type: textarea
+    id: situation
+    attributes:
+      label: 哪一步让你觉得不方便？ · Where do you get stuck?
+      description: 描述你想完成的事情和现在遇到的困难。 Describe what you are trying to do and what gets in the way.
+      placeholder: 我想在读完例题后合上讲解，试着独立推导一遍。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 怎样才算解决了？ · What would help?
+      description: 描述希望看到的变化，无需设计技术方案。 Describe the result you want. No technical design is needed.
+      placeholder: 希望能只看题目和已知条件，做完再展开推导过程。
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: 虚构例子或现有做法 · Fictional example or current workaround
+      description: 可选。也可以说明哪些功能需要保留。 Optional. Mention anything that should keep working as it does today.

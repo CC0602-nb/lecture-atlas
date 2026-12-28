@@ -1,0 +1,50 @@
+name: 报告问题 · Report a bug
+description: 讲解不清、内容缺失、安装或网页异常。 Report a confusing explanation, missing content or a technical problem.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **公开反馈 · Public report**
+
+        请用虚构数据。不要上传真实课件、录音、生成的 HTML、个人路径、登录凭据、签名链接或完整日志。
+        Use fictional data. Keep real slides, recordings, generated HTML, personal paths, credentials, signed links and full logs private.
+
+        在仓库根目录运行示例，再打开 `out/demo.html`。如果安装就遇到问题，直接描述卡住的步骤即可。
+        To try the example, run this from the repository root and open `out/demo.html`. If installation failed, just describe where you got stuck.
+
+        ```sh
+        python skills/course-review/scripts/build_review.py examples/weighted-mean/notes.json --output out/demo.html
+        ```
+  - type: textarea
+    id: steps
+    attributes:
+      label: 怎样重现？ · Steps to reproduce
+      description: 可以用中文或英文。 Include the step where the problem appears.
+      placeholder: |
+        1. 打开示例，找到第一张图下的双语表格。
+        2. 关闭重点标色。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期和实际结果 · Expected and actual results
+      description: 如有报错，仅摘录已去除个人信息的关键一行。 Include only a short, anonymised error if relevant.
+      placeholder: |
+        预期 · Expected
+        实际 · Actual
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 使用环境 · Environment
+      description: 知道多少填多少。 Include any relevant OS, browser, Python and project versions you know.
+      placeholder: Windows 11, Edge, Python 3.11
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私检查 · Privacy check
+      options:
+        - label: 我已排除私人资料和凭据。 I have excluded private material and credentials.
+          required: true
