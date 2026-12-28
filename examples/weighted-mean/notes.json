@@ -1,0 +1,164 @@
+{
+  "course": "Lecture Atlas · 虚构课堂",
+  "date": "示例课",
+  "title": "为什么两组的平均用时不能直接取平均？",
+  "subtitle": "用八次测量理解加权平均数。原图、讲解与练习均为演示创作。",
+  "summary": [
+    "两条生产线都计时了。甲组平均 10 秒，乙组平均 20 秒。把所有记录放在一起，平均用时会是 15 秒吗？先看两组各测了几次。"
+  ],
+  "priority": [
+    "这是一份虚构的演示讲义。颜色演示了如何标注课堂重点、往年题依据和可练的原词，所有题目均为自拟。"
+  ],
+  "sections": [
+    {
+      "id": "mean",
+      "heading": "要让每次测量分到相同的分量",
+      "body": [
+        "先确定谁算一份。如果你关心每位顾客等多久，一位顾客算一份。若只统计每家门店的平均水平，一家门店算一份。下面这道题要求每次测量都算一份。"
+      ],
+      "teaching_pages": [
+        {
+          "id": "groups",
+          "heading": "第一步 · 从组均值还原总用时",
+          "source_note": "示例图一 · 自制数据",
+          "time": "无真实录像",
+          "bridge": "组均值是组内总用时除以测量次数。把这个式子倒过来，就能找回每组用了多少秒。",
+          "teacher": [
+            {
+              "text": "甲组只测了 2 次，每次平均 10 秒，总共 20 秒。乙组测了 6 次，每次平均 20 秒，总共 120 秒。两组相加，共有 8 次记录，总用时为 140 秒。",
+              "rows": [
+                2,
+                3
+              ]
+            }
+          ],
+          "focus": [
+            "2 observations",
+            "6 observations",
+            "2 次",
+            "6 次"
+          ],
+          "figures": [
+            {
+              "path": "groups.svg",
+              "caption": "自制示例图一 · 每个圆点表示一次测量",
+              "kind": "source"
+            }
+          ],
+          "lines": [
+            [
+              "Time per observation",
+              "每次测量的用时"
+            ],
+            [
+              "Group A · 2 observations · mean 10 s",
+              "甲组 · 2 次测量 · 平均 10 秒"
+            ],
+            [
+              "Group B · 6 observations · mean 20 s",
+              "乙组 · 6 次测量 · 平均 20 秒"
+            ],
+            [
+              "Each dot represents one observation.",
+              "每个圆点代表一次测量。"
+            ]
+          ]
+        },
+        {
+          "id": "combine",
+          "heading": "第二步 · 为什么结果更接近乙组？",
+          "source_note": "示例图二 · 自制推导",
+          "time": "无真实录像",
+          "teacher": [
+            {
+              "text": "把总用时 140 秒分到全部 8 次测量上，平均每次 17.5 秒。这个加权平均数更接近乙组的 20 秒，因为乙组贡献了四分之三的记录。",
+              "rows": [
+                2,
+                3
+              ]
+            }
+          ],
+          "focus": [
+            "140",
+            "17.5"
+          ],
+          "past_focus": [
+            "Total time",
+            "总用时"
+          ],
+          "blank_focus": [
+            "Weighted mean",
+            "加权平均数"
+          ],
+          "figures": [
+            {
+              "path": "combine.svg",
+              "caption": "自制示例图二 · 两组共 8 次记录",
+              "kind": "source"
+            }
+          ],
+          "lines": [
+            [
+              "Weighted mean",
+              "加权平均数"
+            ],
+            [
+              "Total time = 2 × 10 + 6 × 20 = 140 s",
+              "总用时 = 2 × 10 + 6 × 20 = 140 秒"
+            ],
+            [
+              "Mean time = 140 ÷ 8 = 17.5 s",
+              "平均用时 = 140 ÷ 8 = 17.5 秒"
+            ],
+            [
+              "Unit: seconds per observation",
+              "单位为秒／次"
+            ]
+          ],
+          "clarification": {
+            "question": "15 秒这个数算的是什么？",
+            "body": [
+              "先把两组各看成一张选票。甲组的 10 秒占一半，乙组的 20 秒也占一半，得到的是两组均值的等权平均。",
+              "要让八次测量各占一票，甲组应占 2/8，乙组应占 6/8。于是 10 × 2/8 + 20 × 6/8 = 17.5 秒。两种算法回答了不同的问题。"
+            ]
+          },
+          "questions": [
+            {
+              "id": "change-count",
+              "source": "自拟对照题 · 演示原题回链",
+              "q": "What if both groups had two observations and the same group means as before?",
+              "zh": "如果乙组也只测两次，两组各自的均值不变，合在一起的平均用时是多少？",
+              "a": "The combined mean is 15 seconds. Each group contributes two of the four observations.",
+              "a_zh": "两组各有两次测量，总用时为 2 × 10 + 2 × 20 = 60 秒，除以 4 次得 15 秒。",
+              "rows": [
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "source_rows": [
+    [
+      "测量次数与组均值",
+      "自制示例图一",
+      "无真实录播"
+    ],
+    [
+      "总用时与加权平均数",
+      "自制示例图二",
+      "无真实录播"
+    ]
+  ],
+  "self_check": [
+    {
+      "q": "只知道两组的均值相同，还需要两组的测量次数才能确定总体均值吗？",
+      "a": "只要两组都有观测，均值相同时就能直接确定结果。每组每次的平均用时相同，合并后仍是这个数。"
+    }
+  ],
+  "limitations": [
+    "本例只展示讲义结构，不含真实课堂、教师录音或考试信息。"
+  ]
+}
